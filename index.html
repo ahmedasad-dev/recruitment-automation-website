@@ -344,6 +344,11 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
 .hc-fade{animation:hc-fade .55s ease both}
 @keyframes hc-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.hc-panel{grid-template-columns:1fr;text-align:center}.hc-panel p{margin-inline:auto}.hc-chips,.hc-actions{justify-content:center}.hc-name{font-size:.8rem}.hc-node{width:3.2rem;height:3.2rem}.hc-track{top:1.6rem}}
+
+/* Integrations: only connector lines move */
+#integrations svg path{animation:none!important;stroke-dasharray:none!important}
+#integrations svg path.dash-flow{stroke-dasharray:6 6!important;animation:dash-flow 1.6s linear infinite!important}
+#integrations li svg,#integrations li:hover svg{transform:none!important;animation:none!important}
 </style>
 <script id="comparison-autoplay">
 (function(){
