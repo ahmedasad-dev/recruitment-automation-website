@@ -235,6 +235,65 @@ header nav a.nav-active{color:var(--foreground)}
 #scroll-progress{position:fixed;top:0;left:0;height:2.5px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--primary),var(--cyan));z-index:60}
 @media (prefers-reduced-motion: no-preference){#top div[class*="-bottom-16"]{animation:evidence-in .5s ease 4.8s both}@keyframes evidence-in{from{opacity:0}to{opacity:1}}}
 .brand-sub{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-foreground);line-height:1;margin-top:2px}
+
+/* Design pass v2: warm paper theme, ink navbar, section storytelling */
+:root{
+ --background:oklch(97.4% .009 88);
+ --card:oklch(99.5% .003 88);
+ --surface:oklch(94.8% .012 88);
+ --accent:oklch(94.5% .022 235);
+ --primary:oklch(42% .15 258);
+ --cyan:oklch(66% .09 205);
+ --border:oklch(89.5% .014 88);
+ --muted-foreground:oklch(44% .03 258);
+}
+header{background:oklch(19% .05 262/.92)!important;border-bottom:1px solid oklch(100% 0 0/.08)!important;backdrop-filter:blur(14px)}
+header .truncate{color:#fff!important}
+header .brand-sub{color:oklch(78% .05 230)}
+header nav a{color:oklch(82% .03 240)!important}
+header nav a:hover,header nav a.nav-active{color:#fff!important;background:oklch(100% 0 0/.07)}
+header nav a::after{background:var(--cyan)}
+header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(52% .16 258),oklch(62% .11 205))!important;box-shadow:0 6px 18px -6px oklch(60% .12 220/.7)}
+#top{background:radial-gradient(900px 480px at 85% -5%,oklch(90% .05 220/.55),transparent 60%),radial-gradient(700px 420px at -10% 20%,oklch(93% .04 85/.7),transparent 60%)}
+.eyebrow{letter-spacing:.18em}
+@media (prefers-reduced-motion: no-preference){
+ /* Use cases: staggered cards, growing accent, rows settle in */
+ #use-cases>div>ul>li{position:relative;overflow:hidden;animation:uc-in linear both;animation-timeline:view();animation-range:entry entry 45%}
+ #use-cases>div>ul>li:nth-child(2){animation-range:entry 5% entry 50%}
+ #use-cases>div>ul>li:nth-child(3){animation-range:entry 10% entry 55%}
+ @keyframes uc-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+ #use-cases>div>ul>li::before{content:"";position:absolute;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--primary),var(--cyan));transform:scaleX(.18);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+ #use-cases>div>ul>li:hover::before{transform:scaleX(1)}
+ #use-cases ul ul li{transition:background-color .3s ease,transform .3s ease}
+ #use-cases ul ul li:hover{background:var(--accent);transform:translateX(3px)}
+ /* How it works: numbered timeline cards */
+ #how-it-works ol{counter-reset:step}
+ #how-it-works ol>li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1.1rem;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+ #how-it-works ol>li:hover{transform:translateY(-4px);box-shadow:0 16px 36px -20px oklch(30% .08 262/.4);border-color:oklch(80% .05 250)}
+ #how-it-works ol>li::before{content:counter(step,decimal-leading-zero);display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff;font-size:.72rem;font-weight:800;margin-bottom:.65rem;box-shadow:0 6px 14px -6px oklch(50% .14 250/.8)}
+ /* Agents: accent line + icon response */
+ #agents ul>li{position:relative;overflow:hidden}
+ #agents ul>li::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--cyan),var(--primary));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+ #agents ul>li:hover::after{transform:scaleX(1)}
+ #agents ul>li svg{transition:transform .35s ease}
+ #agents ul>li:hover svg{transform:scale(1.12) rotate(-4deg)}
+ /* Human-controlled AI: evidence flows to human decision */
+ #human-ai ol{position:relative}
+ #human-ai ol::before{content:"";position:absolute;top:2.1rem;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,oklch(75% .1 210/.65),oklch(75% .1 210/.65),transparent);transform-origin:left;animation:flow-line linear both;animation-timeline:view();animation-range:entry entry 55%}
+ @keyframes flow-line{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+ #human-ai ol>li{animation:human-step linear both;animation-timeline:view();animation-range:entry entry 50%}
+ #human-ai ol>li:nth-child(2){animation-range:entry 6% entry 56%}
+ #human-ai ol>li:nth-child(3){animation-range:entry 12% entry 62%}
+ #human-ai ol>li:nth-child(4){animation-range:entry 18% entry 68%}
+ #human-ai ol>li:nth-child(5){animation-range:entry 24% entry 74%}
+ @keyframes human-step{from{opacity:.15;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+ #human-ai ol>li:nth-child(5){filter:drop-shadow(0 0 14px oklch(72% .12 205/.45))}
+ /* Integrations: live-feeling connector lines */
+ #integrations svg path{stroke-dasharray:5 6;animation:dash-flow 2.6s linear infinite}
+ @keyframes dash-flow{to{stroke-dashoffset:-44}}
+ #integrations ul>li{transition:transform .35s ease,box-shadow .35s ease}
+ #integrations ul>li:hover{transform:translateX(4px);box-shadow:0 14px 30px -20px oklch(30% .08 262/.45)}
+}
 </style>
 <script id="comparison-autoplay">
 (function(){
@@ -279,5 +338,15 @@ header nav a.nav-active{color:var(--foreground)}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,400)});else setTimeout(init,400);
 })();
+</script>
+
+<script id="logo-v2">
+(function(){function swap(){
+ document.querySelectorAll('header a[href="#top"] svg, footer svg').forEach(function(s){
+  if(s.dataset.v2)return; s.dataset.v2='1';
+  s.innerHTML='<path d="M9 23 L15.5 15 L22.5 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9" cy="23" r="2.7" fill="currentColor" fill-opacity=".55"/><circle cx="15.5" cy="15" r="2.7" fill="currentColor"/><circle cx="23" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M21.6 9.1l1 1 1.9-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(swap,350)});else setTimeout(swap,350);})();
 </script>
 </body></html>
