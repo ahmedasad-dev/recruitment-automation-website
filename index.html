@@ -359,6 +359,11 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
 @keyframes hc-travel{0%{left:10%;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(90% - 7px);opacity:0}}
 @media(max-width:760px){.hc-steps::after{top:calc(1.6rem - 3.5px)}}
 @media(prefers-reduced-motion:reduce){.hc-track,.hc-fill,.hc-steps::after{animation:none!important}}
+
+/* Human stepper: pulse synced to active step */
+.hc-steps::after{content:none!important;animation:none!important}
+.hc-dot{position:absolute;top:calc(2rem - 3.5px);left:10%;width:7px;height:7px;border-radius:50%;background:oklch(88% .12 195);box-shadow:0 0 12px 3px oklch(76% .12 195/.8);transform:translateX(-50%);transition:left 1s cubic-bezier(.22,1,.36,1);z-index:2;pointer-events:none}
+@media(max-width:760px){.hc-dot{top:calc(1.6rem - 3.5px)}}
 </style>
 <script id="comparison-autoplay">
 (function(){
@@ -429,7 +434,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var ol=sec.querySelector('ol'); if(!ol||sec.querySelector('.hc-wrap'))return;
   var wrap=document.createElement('div'); wrap.className='hc-wrap';
   wrap.innerHTML='<div class="hc-zones"><span>AI prepares</span><span>Humans decide</span></div>'+
-   '<div class="hc-steps"><div class="hc-track"><div class="hc-fill"></div></div>'+
+   '<div class="hc-steps"><div class="hc-track"><div class="hc-fill"></div></div><div class="hc-dot"></div>'+
    steps.map(function(s,i){return '<button type="button" class="hc-step'+(s.human?' human':'')+'" data-i="'+i+'" aria-label="'+s.name+'"><span class="hc-node"><svg viewBox="0 0 24 24">'+s.icon+'</svg></span><span class="hc-tag">'+s.tag+'</span><span class="hc-name">'+s.name+'</span></button>'}).join('')+
    '</div><div class="hc-panel"></div>';
   ol.replaceWith(wrap);
@@ -438,7 +443,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function show(i){
    cur=i; var s=steps[i];
    btns.forEach(function(b,j){b.classList.toggle('active',j===i);b.classList.toggle('done',j<i);});
-   fill.style.width=(i/(steps.length-1)*100)+'%';
+   fill.style.width=(i/(steps.length-1)*100)+'%';var dot=wrap.querySelector('.hc-dot');if(dot)dot.style.left=(10+i*20)+'%';
    panel.innerHTML='<div class="hc-panel-num hc-fade">0'+(i+1)+'</div><div class="hc-fade"><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="hc-chips">'+s.chips.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div></div><div class="hc-verdict hc-fade">'+s.verdict+'</div>';
   }
   btns.forEach(function(b){b.addEventListener('click',function(){stopped=true;if(timer)clearInterval(timer);show(+b.dataset.i);});});
