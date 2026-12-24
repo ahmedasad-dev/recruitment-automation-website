@@ -370,6 +370,10 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
 .hc-dot{transition:left 1.6s cubic-bezier(.45,0,.2,1),opacity .7s ease,transform .7s ease!important;z-index:0!important;will-change:left,opacity}
 .hc-dot.hc-done{opacity:0;transform:translateX(-50%) scale(2.2)}
 .hc-node{transition:all .7s cubic-bezier(.45,0,.2,1)!important}
+
+/* Human stepper: visible travelling dot between icons */
+.hc-dot{width:10px!important;height:10px!important;top:calc(2rem - 5px)!important;background:#a5f3fc!important;box-shadow:0 0 16px 5px oklch(80% .13 195/.85)!important;z-index:1!important}
+@media(max-width:760px){.hc-dot{top:calc(1.6rem - 5px)!important}}
 </style>
 <script id="comparison-autoplay">
 (function(){
