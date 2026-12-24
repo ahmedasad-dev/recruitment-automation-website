@@ -233,6 +233,7 @@ header nav a.nav-active{color:var(--foreground)}
  a[class*="rounded-full"]:hover{transform:translateY(-1px)}
 }
 #scroll-progress{position:fixed;top:0;left:0;height:2.5px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--primary),var(--cyan));z-index:60}
+@media (prefers-reduced-motion: no-preference){#top div[class*="-bottom-16"]{animation:evidence-in .5s ease 4.8s both}@keyframes evidence-in{from{opacity:0}to{opacity:1}}}
 .brand-sub{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-foreground);line-height:1;margin-top:2px}
 </style>
 <script id="comparison-autoplay">
@@ -265,11 +266,11 @@ header nav a.nav-active{color:var(--foreground)}
  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';}
  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
  function init(){
-  var brand=document.querySelector('header a[href="#top"] span.truncate');
+  document.querySelectorAll('header a[href="#top"] span.truncate, footer span.truncate').forEach(function(brand){
   if(brand && !brand.querySelector('.brand-sub')){
     var sub=document.createElement('span');sub.className='brand-sub';sub.textContent='As a Service';
     brand.style.lineHeight='1.05';brand.appendChild(sub);
-  }
+  }});
   var links={};document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
   var obs=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){Object.values(links).forEach(function(a){a.classList.remove('nav-active')});
