@@ -1,0 +1,5 @@
+Recruitment Automation as a Service
+Copyright (c) 2026 SPS - Software Productivity Strategists Inc.
+All rights reserved.
+
+Third-party fonts: Inter and JetBrains Mono via Google Fonts (SIL Open Font License 1.1).
