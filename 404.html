@@ -294,6 +294,21 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
  #integrations ul>li{transition:transform .35s ease,box-shadow .35s ease}
  #integrations ul>li:hover{transform:translateX(4px);box-shadow:0 14px 30px -20px oklch(30% .08 262/.45)}
 }
+
+/* Design pass v2.1 fixes */
+#how-it-works ol>li::before{content:none}
+#how-it-works ul.reveal li:nth-child(1) span:first-child{background:oklch(52% .16 258)!important}
+#integrations svg path{stroke-dasharray:6 7!important;animation:dash-flow 1.3s linear infinite!important}
+@media (prefers-reduced-motion: no-preference){
+ #use-cases>div>ul>li{animation-range:entry 0% entry 85%}
+ #use-cases>div>ul>li:nth-child(2){animation-range:entry 8% entry 92%}
+ #use-cases>div>ul>li:nth-child(3){animation-range:entry 16% entry 100%}
+ #human-ai ol>li{animation-range:entry 0% entry 80%}
+ #human-ai ol>li:nth-child(2){animation-range:entry 10% entry 88%}
+ #human-ai ol>li:nth-child(3){animation-range:entry 20% entry 94%}
+ #human-ai ol>li:nth-child(4){animation-range:entry 30% entry 100%}
+ #human-ai ol>li:nth-child(5){animation-range:entry 40% entry 100%}
+}
 </style>
 <script id="comparison-autoplay">
 (function(){
@@ -342,9 +357,9 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
 
 <script id="logo-v2">
 (function(){function swap(){
- document.querySelectorAll('header a[href="#top"] svg, footer svg').forEach(function(s){
+ document.querySelectorAll('header a[href="#top"] svg, footer svg, #integrations svg[width], #integrations [class*="hub"] svg').forEach(function(s){
   if(s.dataset.v2)return; s.dataset.v2='1';
-  s.innerHTML='<path d="M9 23 L15.5 15 L22.5 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9" cy="23" r="2.7" fill="currentColor" fill-opacity=".55"/><circle cx="15.5" cy="15" r="2.7" fill="currentColor"/><circle cx="23" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M21.6 9.1l1 1 1.9-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  s.innerHTML='<path d="M8.5 23.5 L14.5 16.5 L20 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="8.5" cy="23.5" r="2.6" fill="currentColor" fill-opacity=".5"/><circle cx="14.5" cy="16.5" r="2.6" fill="currentColor"/><circle cx="22.5" cy="10.5" r="4.6" fill="currentColor"/><path d="M20.4 10.6l1.5 1.5 2.7-3" stroke="#2456c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(swap,350)});else setTimeout(swap,350);})();
