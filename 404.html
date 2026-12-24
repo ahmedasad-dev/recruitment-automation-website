@@ -349,6 +349,16 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
 #integrations svg path{animation:none!important;stroke-dasharray:none!important}
 #integrations svg path.dash-flow{stroke-dasharray:6 6!important;animation:dash-flow 1.6s linear infinite!important}
 #integrations li svg,#integrations li:hover svg{transform:none!important;animation:none!important}
+
+/* Human stepper: flowing connector line */
+.hc-track{background:repeating-linear-gradient(90deg,oklch(76% .1 210/.55) 0 7px,transparent 7px 14px)!important;animation:hc-flow 1.1s linear infinite}
+@keyframes hc-flow{to{background-position-x:14px}}
+.hc-fill{background:linear-gradient(90deg,oklch(68% .12 230),oklch(82% .12 195),oklch(68% .12 230))!important;background-size:200% 100%!important;animation:hc-shimmer 2.4s linear infinite}
+@keyframes hc-shimmer{to{background-position-x:-200%}}
+.hc-steps::after{content:"";position:absolute;top:calc(2rem - 3.5px);left:10%;width:7px;height:7px;border-radius:50%;background:oklch(85% .12 195);box-shadow:0 0 12px 3px oklch(76% .12 195/.75);animation:hc-travel 7s ease-in-out infinite;z-index:2;pointer-events:none}
+@keyframes hc-travel{0%{left:10%;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(90% - 7px);opacity:0}}
+@media(max-width:760px){.hc-steps::after{top:calc(1.6rem - 3.5px)}}
+@media(prefers-reduced-motion:reduce){.hc-track,.hc-fill,.hc-steps::after{animation:none!important}}
 </style>
 <script id="comparison-autoplay">
 (function(){
