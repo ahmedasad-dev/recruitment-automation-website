@@ -310,6 +310,40 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
  #human-ai ol>li:nth-child(5){animation-range:entry 40% entry 100%}
 }
 
+
+/* Human-Controlled AI redesign */
+.hc-wrap{max-width:68rem;margin:3.5rem auto 0;text-align:left}
+.hc-zones{display:grid;grid-template-columns:3fr 2fr;gap:0;margin-bottom:.9rem;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.hc-zones span:first-child{color:oklch(78% .07 225);text-align:center}
+.hc-zones span:last-child{color:oklch(80% .1 195);text-align:center}
+.hc-steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.hc-track{position:absolute;top:2rem;left:10%;right:10%;height:2px;background:oklch(100% 0 0/.14);border-radius:2px;overflow:hidden}
+.hc-fill{height:100%;width:0;background:linear-gradient(90deg,oklch(68% .12 230),oklch(76% .12 195));transition:width 1s cubic-bezier(.22,1,.36,1)}
+.hc-step{position:relative;background:none;border:0;cursor:pointer;padding:0 .25rem;color:oklch(78% .03 240);font:inherit;text-align:center;transition:color .35s ease}
+.hc-node{width:4rem;height:4rem;margin:0 auto;border-radius:1.15rem;display:flex;align-items:center;justify-content:center;background:oklch(24% .05 262);border:1px solid oklch(100% 0 0/.16);color:oklch(85% .05 230);transition:all .45s cubic-bezier(.22,1,.36,1);position:relative;z-index:1}
+.hc-node svg{width:1.55rem;height:1.55rem}
+.hc-step.human .hc-node{background:oklch(30% .07 210);border-color:oklch(76% .12 195/.45);color:oklch(88% .08 195)}
+.hc-step.done .hc-node{background:oklch(38% .1 240);border-color:oklch(72% .12 225/.7);color:#fff}
+.hc-step.active{color:#fff}
+.hc-step.active .hc-node{transform:translateY(-4px) scale(1.06);background:linear-gradient(145deg,oklch(52% .15 252),oklch(64% .12 205));border-color:transparent;color:#fff;box-shadow:0 16px 34px -12px oklch(65% .13 215/.75)}
+.hc-step.human.active .hc-node{background:linear-gradient(145deg,oklch(62% .12 200),oklch(72% .12 185));box-shadow:0 16px 34px -12px oklch(72% .12 190/.8)}
+.hc-tag{display:block;margin-top:.85rem;font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.hc-name{display:block;margin-top:.3rem;font-size:.98rem;font-weight:750;line-height:1.25}
+.hc-panel{margin-top:2.4rem;background:oklch(100% 0 0/.045);border:1px solid oklch(100% 0 0/.1);border-radius:1.4rem;padding:1.6rem 1.8rem;display:grid;grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:center;backdrop-filter:blur(6px)}
+.hc-panel-num{font-size:2.6rem;font-weight:850;line-height:1;color:transparent;-webkit-text-stroke:1.5px oklch(76% .1 210/.65)}
+.hc-panel h3{margin:0;font-size:1.25rem;font-weight:800;color:#fff}
+.hc-panel p{margin:.45rem 0 0;color:oklch(82% .03 240);line-height:1.6;font-size:.96rem;max-width:36rem}
+.hc-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.hc-chips span{font-size:.74rem;font-weight:650;color:oklch(88% .05 215);border:1px solid oklch(76% .1 210/.35);border-radius:999px;padding:.32rem .7rem;background:oklch(76% .1 210/.08)}
+.hc-verdict{text-align:center;min-width:9.5rem}
+.hc-verdict .hc-score{font-size:2rem;font-weight:850;color:#fff;line-height:1}
+.hc-verdict small{display:block;margin-top:.35rem;color:oklch(78% .04 235);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hc-actions{display:flex;gap:.5rem;justify-content:center;margin-top:.9rem}
+.hc-actions span{font-size:.78rem;font-weight:750;border-radius:999px;padding:.45rem .95rem;border:1px solid oklch(100% 0 0/.25);color:#fff}
+.hc-actions span:first-child{background:oklch(72% .12 190);border-color:transparent;color:oklch(18% .05 230)}
+.hc-fade{animation:hc-fade .55s ease both}
+@keyframes hc-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.hc-panel{grid-template-columns:1fr;text-align:center}.hc-panel p{margin-inline:auto}.hc-chips,.hc-actions{justify-content:center}.hc-name{font-size:.8rem}.hc-node{width:3.2rem;height:3.2rem}.hc-track{top:1.6rem}}
 </style>
 <script id="comparison-autoplay">
 (function(){
@@ -364,5 +398,45 @@ header a[href="#top"]>span:first-child{background:linear-gradient(135deg,oklch(5
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(swap,350)});else setTimeout(swap,350);})();
+</script>
+
+<script id="human-redesign">
+(function(){
+ var steps=[
+  {tag:'AI · 01',name:'Candidate Evidence',human:false,icon:'<path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',desc:'Resumes, applications, assessments and interview responses are gathered into one structured candidate record. Nothing is invented; missing information stays marked as missing.',chips:['Resume & profile','Assessment results','Interview responses'],verdict:'<div class="hc-score">1</div><small>Evidence record</small>'},
+  {tag:'AI · 02',name:'AI Evaluation',human:false,icon:'<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',desc:'Each candidate is evaluated against the actual job criteria: required skills, experience and qualifications, with strengths and gaps traced back to their source.',chips:['Skills match','Experience fit','Gaps flagged'],verdict:'<div class="hc-score">86</div><small>AI score · illustrative</small>'},
+  {tag:'AI · 03',name:'Recommendation',human:false,icon:'<path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/>',desc:'AI recommends the next step, such as advance to interview, and shows the rationale. It is decision support, never an autonomous hiring decision.',chips:['Advance / hold','Rationale shown','Evidence linked'],verdict:'<div class="hc-score" style="font-size:1.35rem;padding-top:.35rem">Advance</div><small>To interview</small>'},
+  {tag:'Human · 04',name:'Human Review',human:true,icon:'<circle cx="10" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5 1.5 0 2.9.4 4 1.2M15.5 18.5l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',desc:'Authorized recruiters and hiring managers review the evidence and the recommendation, then accept, reject or override it. The AI never has the last word.',chips:['Accept','Reject','Override'],verdict:'<div class="hc-actions"><span>Approve</span><span>Override</span></div><small style="margin-top:.6rem">Recruiter control</small>'},
+  {tag:'Human · 05',name:'Final Decision',human:true,icon:'<path d="M12 3l7 2.6V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',desc:'Your team retains final decision authority on every candidate, with the full evidence trail available for audit. AI prepares the evidence; humans decide.',chips:['Human authority','Audit trail','No auto-rejection'],verdict:'<div class="hc-score">✓</div><small>Decided by your team</small>'}
+ ];
+ function build(){
+  var sec=document.getElementById('human-ai'); if(!sec){setTimeout(build,500);return;}
+  var ol=sec.querySelector('ol'); if(!ol||sec.dataset.hc)return; sec.dataset.hc='1';
+  var wrap=document.createElement('div'); wrap.className='hc-wrap';
+  wrap.innerHTML='<div class="hc-zones"><span>AI prepares</span><span>Humans decide</span></div>'+
+   '<div class="hc-steps"><div class="hc-track"><div class="hc-fill"></div></div>'+
+   steps.map(function(s,i){return '<button type="button" class="hc-step'+(s.human?' human':'')+'" data-i="'+i+'" aria-label="'+s.name+'"><span class="hc-node"><svg viewBox="0 0 24 24">'+s.icon+'</svg></span><span class="hc-tag">'+s.tag+'</span><span class="hc-name">'+s.name+'</span></button>'}).join('')+
+   '</div><div class="hc-panel"></div>';
+  ol.replaceWith(wrap);
+  var btns=wrap.querySelectorAll('.hc-step'), panel=wrap.querySelector('.hc-panel'), fill=wrap.querySelector('.hc-fill');
+  var cur=-1, timer=null, stopped=false;
+  function show(i){
+   cur=i; var s=steps[i];
+   btns.forEach(function(b,j){b.classList.toggle('active',j===i);b.classList.toggle('done',j<i);});
+   fill.style.width=(i/(steps.length-1)*100)+'%';
+   panel.innerHTML='<div class="hc-panel-num hc-fade">0'+(i+1)+'</div><div class="hc-fade"><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="hc-chips">'+s.chips.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div></div><div class="hc-verdict hc-fade">'+s.verdict+'</div>';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){stopped=true;if(timer)clearInterval(timer);show(+b.dataset.i);});});
+  show(0);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   new IntersectionObserver(function(en){
+    if(en[0].isIntersecting && !timer && !stopped){
+     timer=setInterval(function(){ if(cur>=steps.length-1){clearInterval(timer);timer=null;return;} show(cur+1); },2400);
+    }
+   },{threshold:.3}).observe(wrap);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(build,450)});else setTimeout(build,450);
+})();
 </script>
 </body></html>
