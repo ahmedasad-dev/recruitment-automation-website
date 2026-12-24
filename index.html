@@ -221,7 +221,7 @@
  function stopTimer(){ if(timer){clearInterval(timer);timer=null;} }
  function init(){
    var sec=document.getElementById('comparison'); if(!sec){setTimeout(init,600);return;}
-   sec.addEventListener('pointerdown',function(e){ if(e.target.closest('[role="tab"]')){stopped=true;stopTimer();} });
+   sec.addEventListener('pointerdown',function(e){ if(e.isTrusted && e.target.closest('[role="tab"]')){stopped=true;stopTimer();} });
    sec.addEventListener('mouseenter',stopTimer);
    sec.addEventListener('mouseleave',start);
    new IntersectionObserver(function(en){visible=en[0].isIntersecting; visible?start():stopTimer();},{threshold:.12}).observe(sec);
