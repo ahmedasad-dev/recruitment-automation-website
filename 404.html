@@ -426,7 +426,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  ];
  function build(){
   var sec=document.getElementById('human-ai'); if(!sec){setTimeout(build,500);return;}
-  var ol=sec.querySelector('ol'); if(!ol||sec.dataset.hc)return; sec.dataset.hc='1';
+  var ol=sec.querySelector('ol'); if(!ol||sec.querySelector('.hc-wrap'))return;
   var wrap=document.createElement('div'); wrap.className='hc-wrap';
   wrap.innerHTML='<div class="hc-zones"><span>AI prepares</span><span>Humans decide</span></div>'+
    '<div class="hc-steps"><div class="hc-track"><div class="hc-fill"></div></div>'+
@@ -451,7 +451,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    },{threshold:.3}).observe(wrap);
   }
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(build,450)});else setTimeout(build,450);
+ function boot(){build();var n=0;var iv=setInterval(function(){build();if(++n>24)clearInterval(iv);},700);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,450)});else setTimeout(boot,450);
 })();
 </script>
 </body></html>
